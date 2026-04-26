@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة الوردة السحرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&family=Amiri:wght@400;700&family=Changa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   رسالة الوردة السحرية — ملف HTML واحد مستقل
+   لا يحتاج خادم. الرسالة محفوظة داخل الرابط نفسه.
+   ============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fff;
+  --fg: #1a1a1a;
+  --border: #e5e5e5;
+  --card: #fff;
+  --muted: #f5f5f5;
+  --muted-fg: #737373;
+  --primary: #171717;
+  --primary-fg: #fafafa;
+  --ring: #171717;
+  --radius: 0.5rem;
+  --font: 'Cairo', sans-serif;
+  --bg-overlay: none;
+}
+
+/* ===== المظاهر (Themes) ===== */
+body.theme-luca {
+  --bg: #fff7ed;
+  --fg: #4d2c14;
+  --border: #f5e1cf;
+  --card: #fffefb;
+  --muted: #f3e3d3;
+  --muted-fg: #8a6650;
+  --primary: #e26b3a;
+  --primary-fg: #fff;
+  --ring: #e26b3a;
+  --radius: 1.5rem;
+  --font: 'Tajawal', sans-serif;
+}
+
+body.theme-cyberpunk {
+  --bg: #0a0414;
+  --fg: #f5d3ff;
+  --border: #8800cc;
+  --card: #110820;
+  --muted: #1f1235;
+  --muted-fg: #b87fd9;
+  --primary: #ff33ff;
+  --primary-fg: #fff;
+  --ring: #ff33ff;
+  --radius: 0;
+  --font: 'IBM Plex Sans Arabic', monospace;
+}
+
+body.theme-vintage {
+  --bg: #ebe2cc;
+  --fg: #463624;
+  --border: #b8a98f;
+  --card: #ede4cf;
+  --muted: #d8ccb3;
+  --muted-fg: #7a6750;
+  --primary: #8f4a35;
+  --primary-fg: #f7f0e0;
+  --ring: #8f4a35;
+  --radius: 0.25rem;
+  --font: 'Amiri', serif;
+}
+
+body.theme-origami {
+  --bg: #f6efe2;
+  --fg: #3a3022;
+  --border: #d9cdb4;
+  --card: #fdf8ec;
+  --muted: #ece1c8;
+  --muted-fg: #7a6a4e;
+  --primary: #c47a5a;
+  --primary-fg: #fff;
+  --ring: #c47a5a;
+  --radius: 0.1rem;
+  --font: 'Reem Kufi', sans-serif;
+}
+
+body.theme-crystal {
+  --bg: #e6f0fa;
+  --fg: #1d3557;
+  --border: #b8d4e8;
+  --card: rgba(255,255,255,0.7);
+  --muted: #d8e8f3;
+  --muted-fg: #527092;
+  --primary: #4a90c2;
+  --primary-fg: #fff;
+  --ring: #4a90c2;
+  --radius: 1rem;
+  --font: 'Tajawal', sans-serif;
+}
+
+body.theme-cosmic {
+  --bg: #050818;
+  --fg: #e0d8ff;
+  --border: #3a2a6a;
+  --card: #0d1230;
+  --muted: #1a1740;
+  --muted-fg: #a89cd6;
+  --primary: #9d6bff;
+  --primary-fg: #fff;
+  --ring: #9d6bff;
+  --radius: 1rem;
+  --font: 'Cairo', sans-serif;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  min-height: 100vh;
+  transition: background 0.7s, color 0.7s;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== خلفيات خاصة بالمظاهر ===== */
+body.theme-cosmic::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 60% 70%, white, transparent),
+    radial-gradient(1.5px 1.5px at 80% 20%, #c7b8ff, transparent),
+    radial-gradient(1px 1px at 40% 90%, white, transparent),
+    radial-gradient(2px 2px at 90% 50%, #b8d4ff, transparent),
+    radial-gradient(1px 1px at 10% 60%, white, transparent),
+    radial-gradient(ellipse at 30% 40%, rgba(157,107,255,0.15), transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(255,107,157,0.12), transparent 50%);
+  background-size: 400px 400px, 300px 300px, 500px 500px, 200px 200px, 350px 350px, 250px 250px, 100% 100%, 100% 100%;
+  animation: starsDrift 60s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes starsDrift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-200px, -100px); }
+}
+
+body.theme-crystal::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(180,210,240,0.5), transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(220,200,255,0.4), transparent 50%);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.theme-origami::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 40px, rgba(150,120,80,0.04) 40px 41px),
+    repeating-linear-gradient(-45deg, transparent 0 40px, rgba(150,120,80,0.04) 40px 41px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea { font-family: inherit; }
+
+.app-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 6rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* ===== العنوان ===== */
+header.main-header { text-align: center; margin-bottom: 3rem; }
+header.main-header h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+header.main-header p { color: var(--muted-fg); font-size: 1.1rem; }
+
+/* ===== معاينة الوردة ===== */
+.preview-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 3rem;
+  border-radius: calc(var(--radius) + 1rem);
+  border: 1px solid var(--border);
+  background: var(--card);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+body.theme-crystal .preview-box {
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.4);
+}
+
+/* ===== الأقسام ===== */
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* ===== شبكة المظاهر ===== */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 600px) { .theme-grid { grid-template-columns: repeat(4, 1fr); } }
+.theme-btn {
+  padding: 0.85rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  background: var(--card);
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+.theme-btn:hover { background: var(--muted); }
+.theme-btn.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  transform: scale(1.02);
+}
+.theme-btn .label { font-weight: 700; font-size: 0.95rem; }
+.theme-btn .desc { font-size: 0.75rem; color: var(--muted-fg); }
+
+/* ===== لوحة الألوان ===== */
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.custom-color-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--fg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+.custom-color-btn .swatch-circle {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.custom-color-btn input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+}
+.divider { width: 1px; height: 2rem; background: var(--border); margin: 0 0.5rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.swatch {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  border: none;
+}
+.swatch:hover { transform: scale(1.05); }
+.swatch.active { transform: scale(1.12); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary); }
+
+/* ===== خيارات الصوت ===== */
+.sound-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.sound-btn {
+  padding: 0.85rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 2px solid transparent;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+}
+.sound-btn:hover { background: var(--muted); }
+.sound-btn.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+.sound-btn .icon { font-size: 1.5rem; }
+.sound-btn .label { font-weight: 600; }
+.sound-btn .play-mini {
+  font-size: 0.7rem;
+  color: var(--muted-fg);
+  text-decoration: underline;
+  margin-top: 0.25rem;
+}
+
+/* ===== رفع الصور ===== */
+.images-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.images-info {
+  font-size: 0.85rem;
+  color: var(--muted-fg);
+}
+.images-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.image-thumb {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+.image-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.image-thumb .remove-x {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.add-image-btn {
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius);
+  border: 2px dashed var(--border);
+  background: transparent;
+  color: var(--muted-fg);
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.add-image-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.add-image-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== حقول الإدخال ===== */
+.field { margin-bottom: 1rem; }
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted-fg);
+  margin-bottom: 0.5rem;
+}
+input.text-input, textarea.text-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 1.1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input.text-input:focus, textarea.text-input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
+}
+textarea.text-input { min-height: 200px; resize: vertical; line-height: 1.7; }
+
+/* ===== القوالب ===== */
+.templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.template-chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--fg);
+  font-size: 0.8rem;
+  transition: background 0.2s;
+}
+.template-chip:hover { background: color-mix(in srgb, var(--muted) 70%, var(--primary) 15%); }
+
+/* ===== الأزرار الكبيرة ===== */
+.btn-primary {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--primary) 35%, transparent);
+  transition: transform 0.15s, opacity 0.2s;
+}
+.btn-primary:hover:not(:disabled) { transform: scale(1.01); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: var(--muted); }
+
+/* ===== شاشة النجاح ===== */
+.success-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 0;
+  gap: 1.5rem;
+}
+.success-screen.active { display: flex; }
+.success-rose-circle {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.success-screen h2 { font-size: 1.75rem; font-weight: 800; }
+.success-screen p { color: var(--muted-fg); max-width: 480px; line-height: 1.7; }
+
+.link-row {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.link-input-wrap { position: relative; }
+.link-input-wrap input {
+  width: 100%;
+  padding: 1rem 3.5rem 1rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  direction: ltr;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--fg);
+}
+.link-input-wrap button {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.link-warning {
+  font-size: 0.8rem;
+  color: var(--muted-fg);
+  text-align: center;
+}
+.action-row { display: flex; gap: 0.75rem; }
+.action-row .btn-primary, .action-row .btn-secondary { flex: 1; padding: 1rem; font-size: 1rem; }
+
+/* ===== صفحة الكشف (Reveal) ===== */
+.reveal-page {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+}
+.reveal-page.active { display: flex; }
+
+.reveal-content {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.rose-wrap {
+  transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+  width: 85vw;
+  max-width: 480px;
+  height: 60vh;
+  max-height: 380px;
+  transform: translateY(2rem) scale(1);
+}
+.rose-wrap.shrunk {
+  transform: translateY(0) scale(0.55);
+  margin-bottom: 0;
+  height: 30vh;
+  max-height: 220px;
+}
+@media (min-width: 600px) {
+  .rose-wrap.shrunk { transform: translateY(0) scale(0.7); }
+}
+
+.message-area {
+  width: 100%;
+  min-height: 30vh;
+  text-align: center;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  line-height: 2;
+  white-space: pre-wrap;
+  padding: 1rem 0;
+  word-wrap: break-word;
+}
+.cursor {
+  display: inline-block;
+  width: 0.45em;
+  height: 1em;
+  background: currentColor;
+  vertical-align: baseline;
+  margin-right: 0.15em;
+  animation: blink 1s step-end infinite;
+  transform: translateY(0.15em);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ===== معرض الصور في صفحة الكشف ===== */
+.reveal-images {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 540px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s, transform 1.2s;
+}
+.reveal-images.visible { opacity: 1; transform: translateY(0); }
+.reveal-images.count-1 { grid-template-columns: 1fr; }
+.reveal-images.count-2 { grid-template-columns: 1fr 1fr; }
+.reveal-images.count-3 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+}
+.reveal-images.count-3 > :first-child {
+  grid-column: 1 / -1;
+}
+.reveal-img {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+.reveal-img:hover { transform: scale(1.02); }
+body.theme-crystal .reveal-img { backdrop-filter: blur(4px); }
+
+.reveal-footer-link {
+  margin-top: 2rem;
+  color: var(--muted-fg);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 1s;
+  font-size: 0.95rem;
+}
+.reveal-footer-link.visible { opacity: 1; }
+.reveal-footer-link:hover { color: var(--primary); }
+
+.skip-btn {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--muted-fg);
+  opacity: 0.5;
+  z-index: 20;
+}
+.skip-btn:hover { opacity: 1; }
+
+/* ===== الجسيمات ===== */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-up 4s ease-out forwards;
+}
+body.theme-luca .particle { background: #fde68a; filter: blur(1px); }
+body.theme-cyberpunk .particle { background: #ff33ff; filter: blur(2px); box-shadow: 0 0 6px #ff33ff; }
+body.theme-vintage .particle { background: #d4c5b9; opacity: 0.6; filter: blur(1px); }
+body.theme-origami .particle { background: #c47a5a; opacity: 0.5; transform: rotate(45deg); border-radius: 0; }
+body.theme-crystal .particle { background: #fff; box-shadow: 0 0 6px #b8d4ff, 0 0 12px #ffffff; }
+body.theme-cosmic .particle { background: #fff; box-shadow: 0 0 8px #9d6bff; }
+
+@keyframes float-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(-80px); opacity: 0; }
+}
+
+/* ===== أنيميشن الوردة ===== */
+.rose-svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+body.theme-cyberpunk .rose-svg { filter: drop-shadow(0 0 15px var(--petal-color, #ff33ff)); }
+body.theme-crystal .rose-svg {
+  filter: drop-shadow(0 0 12px rgba(255,255,255,0.8)) drop-shadow(0 0 24px var(--petal-color, #b8d4e8));
+}
+body.theme-crystal .petal { opacity: 0.7 !important; }
+body.theme-crystal .rose-bloomed .petal { opacity: 0.85 !important; }
+body.theme-cosmic .rose-svg {
+  filter: drop-shadow(0 0 18px var(--petal-color, #9d6bff)) drop-shadow(0 0 36px var(--petal-color, #9d6bff));
+}
+
+.petal {
+  transform-origin: 50px 80px;
+  transition: transform 2.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 2.5s;
+}
+.rose-bloomed .petal-outer-l { transform: rotate(-45deg); opacity: 0.92; }
+.rose-bloomed .petal-outer-r { transform: rotate(45deg); opacity: 0.92; }
+.rose-bloomed .petal-inner-l { transform: rotate(-20deg) scale(1.1); opacity: 0.95; transition-delay: 0.2s; }
+.rose-bloomed .petal-inner-r { transform: rotate(20deg) scale(1.1); opacity: 0.95; transition-delay: 0.2s; }
+.rose-bloomed .petal-core { transform: scale(1); opacity: 1; transition-delay: 0.5s; }
+
+.petal-outer-l { transform: rotate(20deg) scale(0.5); }
+.petal-outer-r { transform: rotate(-20deg) scale(0.5); }
+.petal-inner-l { transform: rotate(10deg) scale(0.6); }
+.petal-inner-r { transform: rotate(-10deg) scale(0.6); }
+.petal-core { transform: scale(0.75); }
+
+.rose-pulse { animation: pulse 4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+/* ===== الباقة (Bouquet) ===== */
+.bouquet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+}
+.bouquet-rose {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 32%;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transition: opacity 1.1s ease-out;
+}
+.bouquet-rose.visible { opacity: 1; }
+
+footer.main-footer {
+  margin-top: 4rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted-fg);
+  opacity: 0.6;
+}
+
+/* ===== شاشة الخطأ ===== */
+.error-screen {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+.error-screen.active { display: flex; }
+.error-screen h1 {
+  font-size: 1.5rem;
+  color: var(--muted-fg);
+  font-family: 'Amiri', serif;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 50%;
+  transform: translateX(50%);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(50%) translateY(-0.5rem); }
+</style>
+</head>
+<body class="theme-luca">
+
+<!-- ========== صفحة المُؤلِّف ========== -->
+<div id="page-composer" class="app-container">
+  <header class="main-header">
+    <h1>رسالة الوردة السحرية</h1>
+    <p>اصنع وردة. اكتب رسالة. شارك السحر.</p>
+  </header>
+
+  <div id="composer-form">
+    <div class="preview-box">
+      <div id="preview-particles" class="particles"></div>
+      <div id="preview-rose" style="width: 95%; height: 90%;"></div>
+    </div>
+
+    <section>
+      <h2>اختر العالم</h2>
+      <div class="theme-grid" id="theme-grid"></div>
+    </section>
+
+    <section>
+      <h2>شكل الوردة</h2>
+      <div class="sound-options" id="shape-options"></div>
+    </section>
+
+    <section>
+      <h2>حجم الباقة</h2>
+      <div class="sound-options" id="bouquet-options"></div>
+    </section>
+
+    <section>
+      <h2>لون البتلات</h2>
+      <div class="color-row">
+        <label class="custom-color-btn" title="اختر لوناً مخصصاً">
+          <span class="swatch-circle" id="custom-swatch-circle" style="background:#ffb7b2;"></span>
+          <span>🎨 لون مخصص</span>
+          <input type="color" id="custom-color" value="#ffb7b2">
+        </label>
+        <div class="divider"></div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>الصوت المصاحب</h2>
+      <div class="sound-options" id="sound-options"></div>
+    </section>
+
+    <section>
+      <h2>صور (اختياري)</h2>
+      <div class="images-section">
+        <div class="images-info">يمكنك إضافة حتى ٣ صور تظهر بعد الرسالة. يتم تصغيرها تلقائياً.</div>
+        <div class="images-list" id="images-list"></div>
+        <input type="file" id="image-input" accept="image/*" style="display:none;" multiple>
+      </div>
+    </section>
+
+    <section>
+      <h2>رسالتك</h2>
+      <div class="field">
+        <label class="field-label"><span>إلى (اختياري)</span></label>
+        <input type="text" class="text-input" id="to-name" placeholder="اسم المستلم..." maxlength="80">
+      </div>
+      <div class="field">
+        <label class="field-label">
+          <span>نص الرسالة</span>
+          <span><span id="char-count">0</span>/2000</span>
+        </label>
+        <textarea class="text-input" id="body-text" placeholder="اكتب ما في قلبك..." maxlength="2000"></textarea>
+      </div>
+      <div class="templates" id="templates"></div>
+    </section>
+
+    <button class="btn-primary" id="generate-btn" disabled>✦ توليد رابط الوردة ✦</button>
+  </div>
+
+  <div class="success-screen" id="success-screen">
+    <div class="success-rose-circle" style="width: 10rem; height: 10rem;">
+      <div id="success-rose" style="width: 90%; height: 90%;"></div>
+    </div>
+    <h2>تم تغليف الوردة بنجاح!</h2>
+    <p>رسالتك جاهزة. شارك هذا الرابط مع من تحب ليرى الوردة تتفتح وتكشف عن كلماتك.</p>
+    <div class="link-row">
+      <div class="link-input-wrap">
+        <input type="text" id="generated-link" readonly>
+        <button id="copy-btn">نسخ</button>
+      </div>
+      <div class="link-warning" id="link-warning"></div>
+      <div class="action-row">
+        <button class="btn-primary" id="preview-link-btn">معاينة</button>
+        <button class="btn-secondary" id="new-flower-btn">وردة جديدة</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">صُنعت بحبّ من البتلات الرقمية</footer>
+</div>
+
+<!-- ========== صفحة الكشف ========== -->
+<div id="page-reveal" class="reveal-page">
+  <div id="reveal-particles" class="particles"></div>
+  <div class="reveal-content">
+    <div class="rose-wrap" id="reveal-rose-wrap">
+      <div id="reveal-rose" style="width: 100%; height: 100%;"></div>
+    </div>
+    <div class="message-area" id="message-area"></div>
+    <div class="reveal-images" id="reveal-images"></div>
+    <a href="#" class="reveal-footer-link" id="reveal-back-link">❤︎ اصنع وردتك السحرية</a>
+  </div>
+  <button class="skip-btn" id="skip-btn" style="display:none;">تخطّي الأنيميشن</button>
+</div>
+
+<!-- ========== شاشة الخطأ ========== -->
+<div id="page-error" class="error-screen">
+  <h1>يبدو أن سحر هذه الوردة قد تلاشى</h1>
+  <button class="btn-secondary" id="error-back-btn">❤︎ اصنع وردتك الخاصة</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   البيانات الثابتة
+   ============================================================ */
+const THEMES = [
+  { id: 'luca', label: 'صيف دافئ', desc: 'ألوان مائية ناعمة', colors: ['#ffb7b2','#e2f0cb','#c7ceea','#ffdac1','#ff9aa2'], defaultSound: 'nature' },
+  { id: 'cyberpunk', label: 'نيون ليلي', desc: 'حاد ومستقبلي', colors: ['#ff00ff','#00ffff','#00ff00','#ff0044','#ffff00'], defaultSound: 'digital' },
+  { id: 'vintage', label: 'ورق عتيق', desc: 'هادئ وكلاسيكي', colors: ['#8b5a2b','#a0522d','#cd853f','#d2b48c','#f4a460'], defaultSound: 'nature' },
+  { id: 'origami', label: 'أوريجامي', desc: 'ورق مطوي هندسي', colors: ['#e8a87c','#c38d9e','#85b7c4','#e27d60','#41b3a3'], defaultSound: 'nature' },
+  { id: 'crystal', label: 'كريستال', desc: 'زجاج شفاف لامع', colors: ['#a8d8ea','#c5b8e0','#ffd9e6','#ffffff','#b8e0d4'], defaultSound: 'magic' },
+  { id: 'cosmic', label: 'كوني', desc: 'سديم وكواكب', colors: ['#9d6bff','#ff6bbd','#6bd5ff','#ffd96b','#b86bff'], defaultSound: 'magic' }
+];
+
+/* أشكال الوردة المتاحة للاختيار */
+const SHAPES = [
+  { id: 'classic', icon: '🌹', label: 'كلاسيكية', desc: 'بتلات منحنية ناعمة' },
+  { id: 'origami', icon: '🔺', label: 'أوريجامي', desc: 'مثلثات هندسية حادة' },
+  { id: 'tulip',   icon: '🌷', label: 'تيوليب',   desc: 'برعم مرتفع أنيق' }
+];
+
+const TEMPLATES = [
+  'أعتذر بصدق… أعرف أنني أخطأت، وأتمنى أن تمنحني فرصة لأصلح ما كسرته.',
+  'تذكّر أنك أقوى مما تظن، وكل عاصفة تمرّ. أنا فخور بك.',
+  'شكراً لأنك في حياتي. حضورك وحده يجعل كل شيء أجمل.',
+  'كل عام وأنت بخير وسعادة وحب.',
+  'اشتقت إليك بطريقة لا تشبه أي شوق آخر.',
+  'أحبك. لا أعرف كيف أقولها بطريقة جديدة، لكنها صحيحة دائماً.'
+];
+
+const SOUNDS = [
+  { id: 'nature', icon: '🍃', label: 'الطبيعة' },
+  { id: 'magic', icon: '✨', label: 'سحر' },
+  { id: 'digital', icon: '🎛️', label: 'رقمي' }
+];
+
+/* تنسيقات الباقات: لكل وردة x (إزاحة أفقية٪)، y (إزاحة سفلية٪)،
+   scale (الحجم)، rot (دوران)، delay (تأخير ظهور بالثواني) */
+const BOUQUET_LAYOUTS = {
+  3: [
+    { x: -28, y: 8,  scale: 0.7, rot: -18, delay: 0.5 },
+    { x: 0,   y: 0,  scale: 1.0, rot: 0,   delay: 0   },
+    { x: 28,  y: 8,  scale: 0.7, rot: 18,  delay: 0.7 }
+  ],
+  5: [
+    { x: -38, y: 14, scale: 0.55, rot: -28, delay: 0.9 },
+    { x: -20, y: 6,  scale: 0.75, rot: -14, delay: 0.5 },
+    { x: 0,   y: 0,  scale: 1.0,  rot: 0,   delay: 0   },
+    { x: 20,  y: 6,  scale: 0.75, rot: 14,  delay: 0.6 },
+    { x: 38,  y: 14, scale: 0.55, rot: 28,  delay: 1.0 }
+  ],
+  7: [
+    { x: -45, y: 18, scale: 0.5,  rot: -32, delay: 1.1 },
+    { x: -28, y: 10, scale: 0.65, rot: -20, delay: 0.7 },
+    { x: -14, y: 4,  scale: 0.8,  rot: -10, delay: 0.4 },
+    { x: 0,   y: 0,  scale: 1.0,  rot: 0,   delay: 0   },
+    { x: 14,  y: 4,  scale: 0.8,  rot: 10,  delay: 0.3 },
+    { x: 28,  y: 10, scale: 0.65, rot: 20,  delay: 0.6 },
+    { x: 45,  y: 18, scale: 0.5,  rot: 32,  delay: 1.2 }
+  ]
+};
+
+const BOUQUET_OPTIONS = [
+  { id: 3, icon: '🌹', label: 'صغيرة', desc: '٣ ورود' },
+  { id: 5, icon: '💐', label: 'متوسطة', desc: '٥ ورود' },
+  { id: 7, icon: '🌷', label: 'كبيرة', desc: '٧ ورود' }
+];
+
+/* ============================================================
+   حالة المُؤلف
+   ============================================================ */
+const state = {
+  theme: 'luca',
+  shape: 'classic',
+  color: '#ffb7b2',
+  toName: '',
+  body: '',
+  sound: 'nature',
+  bouquetSize: 5,
+  images: [] // array of data URLs
+};
+
+/* ============================================================
+   رسم وردة SVG
+   ============================================================ */
+function buildRose(container, { theme, color, bloomed, shape }) {
+  shape = shape || 'classic';
+  const stemColor = (theme === 'cyberpunk' || theme === 'cosmic') ? '#0fa050'
+    : theme === 'vintage' ? '#5c4d3c'
+    : theme === 'crystal' ? '#7faec0'
+    : theme === 'origami' ? '#5c8a4a'
+    : '#2d5a27';
+
+  // لكل شكل بتلات مختلفة (الشكل مستقل عن الثيم)
+  let petalOL, petalOR, petalIL, petalIR, petalC, stem, leaf1, leaf2, sepal;
+
+  if (shape === 'origami') {
+    // مثلثات حادة وأشكال هندسية
+    stem    = 'M50,80 L48,160 L52,160 Z';
+    leaf1   = 'M50,100 L80,100 L65,115 Z';
+    leaf2   = 'M50,120 L20,125 L40,135 Z';
+    sepal   = 'M35,72 L65,72 L50,85 Z';
+    petalOL = 'M50,80 L15,55 L25,20 L50,40 Z';
+    petalOR = 'M50,80 L85,55 L75,20 L50,40 Z';
+    petalIL = 'M50,80 L25,55 L35,30 L50,55 Z';
+    petalIR = 'M50,80 L75,55 L65,30 L50,55 Z';
+    petalC  = 'M50,80 L40,55 L50,35 L60,55 Z';
+  } else if (shape === 'tulip') {
+    // برعم تيوليب أنيق - بتلات عمودية ضيقة مرتفعة
+    stem    = 'M50,75 Q52,120 48,160';
+    leaf1   = 'M50,105 Q75,95 82,120 Q60,118 50,105';
+    leaf2   = 'M50,125 Q25,115 18,140 Q40,138 50,125';
+    sepal   = 'M40,72 Q50,82 60,72 Q50,78 40,72 Z';
+    petalOL = 'M50,75 Q28,60 30,30 Q40,15 50,40 Z';
+    petalOR = 'M50,75 Q72,60 70,30 Q60,15 50,40 Z';
+    petalIL = 'M50,75 Q38,55 40,28 Q47,18 50,45 Z';
+    petalIR = 'M50,75 Q62,55 60,28 Q53,18 50,45 Z';
+    petalC  = 'M50,75 Q45,50 50,20 Q55,50 50,75 Z';
+  } else {
+    // كلاسيكي - بتلات منحنية ناعمة
+    stem    = 'M50,80 Q55,120 45,160';
+    leaf1   = 'M50,100 Q70,90 80,110 Q60,115 50,100';
+    leaf2   = 'M50,120 Q30,110 20,130 Q40,135 50,120';
+    sepal   = 'M35,70 Q50,85 65,70 Q50,80 35,70 Z';
+    petalOL = 'M50,80 C20,80 10,40 30,25 C40,15 50,40 50,80 Z';
+    petalOR = 'M50,80 C80,80 90,40 70,25 C60,15 50,40 50,80 Z';
+    petalIL = 'M50,80 C30,80 20,50 40,35 C45,30 50,50 50,80 Z';
+    petalIR = 'M50,80 C70,80 80,50 60,35 C55,30 50,50 50,80 Z';
+    petalC  = 'M50,80 C40,80 35,55 50,45 C65,55 60,80 50,80 Z';
+  }
+
+  const stemAttrs = `stroke="${stemColor}" stroke-width="3" fill="none"`;
+
+  // تدرج لوني للكريستال والكوني (مع id فريد لتفادي تعارض SVG في الباقات)
+  let defs = '';
+  let petalFill = color;
+  const gradId = 'g_' + Math.random().toString(36).slice(2, 9);
+  if (theme === 'crystal') {
+    defs = `<defs><radialGradient id="${gradId}"><stop offset="0%" stop-color="white" stop-opacity="0.9"/><stop offset="60%" stop-color="${color}" stop-opacity="0.6"/><stop offset="100%" stop-color="${color}" stop-opacity="0.4"/></radialGradient></defs>`;
+    petalFill = `url(#${gradId})`;
+  } else if (theme === 'cosmic') {
+    defs = `<defs><radialGradient id="${gradId}"><stop offset="0%" stop-color="white"/><stop offset="40%" stop-color="${color}"/><stop offset="100%" stop-color="${color}" stop-opacity="0.4"/></radialGradient></defs>`;
+    petalFill = `url(#${gradId})`;
+  }
+
+  container.style.setProperty('--petal-color', color);
+  container.innerHTML = `
+    <svg class="rose-svg ${bloomed ? 'rose-pulse' : ''}" viewBox="0 0 100 150">
+      ${defs}
+      <path d="${stem}" ${stemAttrs} />
+      <path d="${leaf1}" fill="${stemColor}" />
+      <path d="${leaf2}" fill="${stemColor}" />
+      <path d="${sepal}" fill="${stemColor}" />
+      <g class="rose-petals ${bloomed ? 'rose-bloomed' : ''}">
+        <path class="petal petal-outer-l" d="${petalOL}" fill="${petalFill}" />
+        <path class="petal petal-outer-r" d="${petalOR}" fill="${petalFill}" />
+        <path class="petal petal-inner-l" d="${petalIL}" fill="${petalFill}" />
+        <path class="petal petal-inner-r" d="${petalIR}" fill="${petalFill}" />
+        <path class="petal petal-core" d="${petalC}" fill="${petalFill}" />
+      </g>
+    </svg>
+  `;
+}
+
+/* ============================================================
+   بناء باقة (عدة ورود تظهر تدريجياً)
+   options: { theme, color, bloomed, size, baseDelayMs }
+   - bloomed=true يعني تتفتح، false تبقى براعم
+   - تكرار الاستدعاء يعيد البناء بالكامل (ينظف المؤقتات)
+   ============================================================ */
+function buildBouquet(container, opts) {
+  const { theme, color, bloomed, shape = 'classic', size = 5, baseDelayMs = 0 } = opts;
+  // تنظيف أي مؤقتات سابقة
+  if (container._bouquetTimers) {
+    container._bouquetTimers.forEach(t => clearTimeout(t));
+  }
+  container._bouquetTimers = [];
+
+  container.innerHTML = '';
+  container.classList.add('bouquet');
+
+  const layout = BOUQUET_LAYOUTS[size] || BOUQUET_LAYOUTS[5];
+
+  layout.forEach((pos) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'bouquet-rose';
+    // وضع كل وردة بإزاحة وحجم ودوران
+    wrap.style.transform =
+      `translateX(calc(-50% + ${pos.x}%)) translateY(${pos.y}%) rotate(${pos.rot}deg) scale(${pos.scale})`;
+    container.appendChild(wrap);
+
+    // الوردة تبدأ مغلقة (برعم) دائماً
+    buildRose(wrap, { theme, color, shape, bloomed: false });
+
+    // ظهور تدريجي (fade-in) ثم تفتُّح
+    const appearAt = baseDelayMs + pos.delay * 1000;
+    const fadeT = setTimeout(() => {
+      wrap.classList.add('visible');
+      if (bloomed) {
+        // تشغيل التفتح بعد ظهور الوردة بقليل
+        const bloomT = setTimeout(() => {
+          const petals = wrap.querySelector('.rose-petals');
+          if (petals) petals.classList.add('rose-bloomed');
+        }, 150);
+        container._bouquetTimers.push(bloomT);
+      }
+    }, appearAt);
+    container._bouquetTimers.push(fadeT);
+  });
+}
+
+/* ============================================================
+   جسيمات
+   ============================================================ */
+function spawnParticles(container, count = 18) {
+  container.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.top = (Math.random() * 100) + '%';
+    p.style.animationDelay = (Math.random() * 2) + 's';
+    p.style.animationDuration = (3 + Math.random() * 2) + 's';
+    container.appendChild(p);
+  }
+}
+
+function startContinuousParticles(container) {
+  spawnParticles(container);
+  return setInterval(() => spawnParticles(container), 4000);
+}
+
+/* ============================================================
+   الأصوات (Web Audio)
+   ============================================================ */
+let _audioCtx = null;
+function getAudioCtx() {
+  if (!_audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) _audioCtx = new AC();
+  }
+  return _audioCtx;
+}
+
+function playMagic() {
+  try {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const now = ctx.currentTime;
+    [880, 1175, 1568].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.1);
+      osc.frequency.exponentialRampToValueAtTime(freq * 2, now + i * 0.1 + 0.15);
+      gain.gain.setValueAtTime(0, now + i * 0.1);
+      gain.gain.linearRampToValueAtTime(0.18, now + i * 0.1 + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 2.5);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 2.5);
+    });
+  } catch(e) { console.warn(e); }
+}
+
+function playNature() {
+  try {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const now = ctx.currentTime;
+    // ضوضاء بنية تحاكي حفيف الأوراق
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < data.length; i++) {
+      const w = (Math.random() * 2 - 1) * 0.4;
+      last = (last + w) / 1.05;
+      data[i] = last;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 800;
+    filter.Q.value = 0.7;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.25, now + 0.5);
+    gain.gain.linearRampToValueAtTime(0.15, now + 1.5);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 3);
+    src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    src.start(now); src.stop(now + 3);
+
+    // زقزقة عصفور خفيفة
+    setTimeout(() => {
+      const ctx2 = getAudioCtx();
+      const t = ctx2.currentTime;
+      [2400, 2800, 2200].forEach((f, i) => {
+        const o = ctx2.createOscillator();
+        const g = ctx2.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, t + i * 0.15);
+        o.frequency.exponentialRampToValueAtTime(f * 1.3, t + i * 0.15 + 0.08);
+        g.gain.setValueAtTime(0, t + i * 0.15);
+        g.gain.linearRampToValueAtTime(0.08, t + i * 0.15 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.15 + 0.12);
+        o.connect(g); g.connect(ctx2.destination);
+        o.start(t + i * 0.15); o.stop(t + i * 0.15 + 0.12);
+      });
+    }, 800);
+  } catch(e) { console.warn(e); }
+}
+
+function playDigital() {
+  try {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const now = ctx.currentTime;
+    // ارتفاع نغمي (boot-up)
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.4);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(400, now);
+    filter.frequency.exponentialRampToValueAtTime(3000, now + 0.4);
+    filter.Q.value = 8;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.18, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+    osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 1.2);
+
+    // طقطقة رقمية
+    [0.45, 0.6, 0.75].forEach((delay, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'square';
+      o.frequency.setValueAtTime(1200 + i * 400, now + delay);
+      g.gain.setValueAtTime(0.1, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.1);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + delay); o.stop(now + delay + 0.1);
+    });
+  } catch(e) { console.warn(e); }
+}
+
+function playSound(soundId) {
+  if (soundId === 'nature') playNature();
+  else if (soundId === 'digital') playDigital();
+  else playMagic();
+}
+
+/* ============================================================
+   ترميز/فك الرسالة من الرابط
+   ============================================================ */
+function encodeMessage(data) {
+  const json = JSON.stringify(data);
+  const utf8 = new TextEncoder().encode(json);
+  let bin = '';
+  utf8.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function decodeMessage(str) {
+  try {
+    let b64 = str.replace(/-/g,'+').replace(/_/g,'/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const json = new TextDecoder().decode(bytes);
+    return JSON.parse(json);
+  } catch(e) { return null; }
+}
+
+/* ============================================================
+   معالجة الصور (تصغير وضغط)
+   ============================================================ */
+async function processImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 480;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.65));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   بناء واجهة المُؤلف
+   ============================================================ */
+function renderThemeGrid() {
+  const grid = document.getElementById('theme-grid');
+  grid.innerHTML = '';
+  THEMES.forEach(t => {
+    const btn = document.createElement('button');
+    btn.className = 'theme-btn' + (t.id === state.theme ? ' active' : '');
+    btn.innerHTML = `<div class="label">${t.label}</div><div class="desc">${t.desc}</div>`;
+    btn.onclick = () => {
+      state.theme = t.id;
+      const themeObj = THEMES.find(x => x.id === t.id);
+      if (!themeObj.colors.includes(state.color)) {
+        state.color = themeObj.colors[0];
+        document.getElementById('custom-color').value = state.color;
+        document.getElementById('custom-swatch-circle').style.background = state.color;
+      }
+      // تحديث الصوت الافتراضي للمظهر
+      state.sound = themeObj.defaultSound;
+      applyTheme(t.id);
+      renderThemeGrid();
+      renderSwatches();
+      renderSounds();
+      renderPreviewRose();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function renderSwatches() {
+  const wrap = document.getElementById('swatches');
+  wrap.innerHTML = '';
+  const themeObj = THEMES.find(t => t.id === state.theme);
+  themeObj.colors.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'swatch' + (c === state.color ? ' active' : '');
+    btn.style.background = c;
+    btn.setAttribute('aria-label', 'اختر ' + c);
+    btn.onclick = () => {
+      state.color = c;
+      document.getElementById('custom-color').value = c;
+      document.getElementById('custom-swatch-circle').style.background = c;
+      renderSwatches();
+      renderPreviewRose();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderSounds() {
+  const wrap = document.getElementById('sound-options');
+  wrap.innerHTML = '';
+  SOUNDS.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'sound-btn' + (s.id === state.sound ? ' active' : '');
+    btn.innerHTML = `
+      <div class="icon">${s.icon}</div>
+      <div class="label">${s.label}</div>
+      <div class="play-mini">▶ تجربة</div>
+    `;
+    btn.onclick = (e) => {
+      state.sound = s.id;
+      renderSounds();
+      // تشغيل عينة الصوت
+      playSound(s.id);
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderShapeOptions() {
+  const wrap = document.getElementById('shape-options');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  SHAPES.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'sound-btn' + (s.id === state.shape ? ' active' : '');
+    btn.innerHTML = `
+      <div class="icon">${s.icon}</div>
+      <div class="label">${s.label}</div>
+      <div class="play-mini">${s.desc}</div>
+    `;
+    btn.onclick = () => {
+      state.shape = s.id;
+      renderShapeOptions();
+      renderPreviewRose();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderBouquetOptions() {
+  const wrap = document.getElementById('bouquet-options');
+  wrap.innerHTML = '';
+  BOUQUET_OPTIONS.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'sound-btn' + (opt.id === state.bouquetSize ? ' active' : '');
+    btn.innerHTML = `
+      <div class="icon">${opt.icon}</div>
+      <div class="label">${opt.label}</div>
+      <div class="play-mini">${opt.desc}</div>
+    `;
+    btn.onclick = () => {
+      state.bouquetSize = opt.id;
+      renderBouquetOptions();
+      renderPreviewRose();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderImages() {
+  const list = document.getElementById('images-list');
+  list.innerHTML = '';
+  state.images.forEach((dataUrl, idx) => {
+    const thumb = document.createElement('div');
+    thumb.className = 'image-thumb';
+    thumb.innerHTML = `
+      <img src="${dataUrl}" alt="">
+      <button class="remove-x" data-idx="${idx}">×</button>
+    `;
+    thumb.querySelector('.remove-x').onclick = () => {
+      state.images.splice(idx, 1);
+      renderImages();
+    };
+    list.appendChild(thumb);
+  });
+  if (state.images.length < 3) {
+    const add = document.createElement('button');
+    add.className = 'add-image-btn';
+    add.textContent = '+';
+    add.title = 'إضافة صورة';
+    add.onclick = () => document.getElementById('image-input').click();
+    list.appendChild(add);
+  }
+}
+
+function renderTemplates() {
+  const wrap = document.getElementById('templates');
+  wrap.innerHTML = '';
+  TEMPLATES.forEach(tmpl => {
+    const btn = document.createElement('button');
+    btn.className = 'template-chip';
+    btn.textContent = tmpl.substring(0, 26) + '…';
+    btn.onclick = () => {
+      document.getElementById('body-text').value = tmpl;
+      state.body = tmpl;
+      updateCharCount();
+      updateGenerateBtn();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderPreviewRose() {
+  buildBouquet(document.getElementById('preview-rose'), {
+    theme: state.theme, color: state.color, shape: state.shape, bloomed: true,
+    size: state.bouquetSize, baseDelayMs: 50
+  });
+}
+
+function applyTheme(themeId) {
+  document.body.className = 'theme-' + themeId;
+}
+
+function updateCharCount() {
+  document.getElementById('char-count').textContent = state.body.length;
+}
+
+function updateGenerateBtn() {
+  document.getElementById('generate-btn').disabled = !state.body.trim();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* ============================================================
+   ربط الأحداث
+   ============================================================ */
+function bindComposer() {
+  document.getElementById('custom-color').addEventListener('input', e => {
+    state.color = e.target.value;
+    document.getElementById('custom-swatch-circle').style.background = state.color;
+    renderSwatches();
+    renderPreviewRose();
+  });
+  document.getElementById('to-name').addEventListener('input', e => {
+    state.toName = e.target.value;
+  });
+  document.getElementById('body-text').addEventListener('input', e => {
+    state.body = e.target.value;
+    updateCharCount();
+    updateGenerateBtn();
+  });
+  document.getElementById('image-input').addEventListener('change', async e => {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
+      if (state.images.length >= 3) break;
+      try {
+        const dataUrl = await processImage(file);
+        state.images.push(dataUrl);
+      } catch(err) {
+        showToast('تعذر معالجة الصورة');
+      }
+    }
+    e.target.value = '';
+    renderImages();
+  });
+  document.getElementById('generate-btn').addEventListener('click', generateLink);
+  document.getElementById('copy-btn').addEventListener('click', copyLink);
+  document.getElementById('preview-link-btn').addEventListener('click', () => {
+    const link = document.getElementById('generated-link').value;
+    window.open(link, '_blank');
+  });
+  document.getElementById('new-flower-btn').addEventListener('click', resetComposer);
+  document.getElementById('error-back-btn').addEventListener('click', () => {
+    location.hash = '';
+    showComposer();
+  });
+  document.getElementById('reveal-back-link').addEventListener('click', e => {
+    e.preventDefault();
+    location.hash = '';
+    showComposer();
+  });
+}
+
+function generateLink() {
+  if (!state.body.trim()) return;
+  const payload = {
+    t: state.theme,
+    r: state.shape,
+    c: state.color,
+    n: state.toName.trim() || undefined,
+    b: state.body,
+    s: state.sound,
+    q: state.bouquetSize,
+    i: state.images.length ? state.images : undefined
+  };
+  const encoded = encodeMessage(payload);
+  const url = location.origin + location.pathname + '#m=' + encoded;
+  document.getElementById('generated-link').value = url;
+  document.getElementById('composer-form').style.display = 'none';
+  const success = document.getElementById('success-screen');
+  success.classList.add('active');
+  buildBouquet(document.getElementById('success-rose'), {
+    theme: state.theme, color: state.color, shape: state.shape, bloomed: true,
+    size: state.bouquetSize, baseDelayMs: 100
+  });
+  // تحذير لو الرابط طويل بسبب الصور
+  const warning = document.getElementById('link-warning');
+  const sizeKb = Math.round(url.length / 1024);
+  if (state.images.length > 0) {
+    warning.textContent = `حجم الرابط: ~${sizeKb} كيلوبايت. يفضّل استخدام خدمة اختصار روابط عند المشاركة.`;
+  } else {
+    warning.textContent = '';
+  }
+}
+
+function copyLink() {
+  const input = document.getElementById('generated-link');
+  input.select();
+  try {
+    navigator.clipboard.writeText(input.value);
+    const btn = document.getElementById('copy-btn');
+    const old = btn.textContent;
+    btn.textContent = 'تم!';
+    setTimeout(() => btn.textContent = old, 1500);
+  } catch(e) {
+    document.execCommand('copy');
+  }
+}
+
+function resetComposer() {
+  state.body = '';
+  state.toName = '';
+  state.images = [];
+  document.getElementById('body-text').value = '';
+  document.getElementById('to-name').value = '';
+  updateCharCount();
+  updateGenerateBtn();
+  renderImages();
+  document.getElementById('success-screen').classList.remove('active');
+  document.getElementById('composer-form').style.display = 'block';
+  document.getElementById('link-warning').textContent = '';
+}
+
+/* ============================================================
+   صفحة الكشف
+   ============================================================ */
+let revealParticleTimer = null;
+let activeTypewriter = null;
+
+function showComposer() {
+  if (revealParticleTimer) { clearInterval(revealParticleTimer); revealParticleTimer = null; }
+  if (activeTypewriter) { activeTypewriter.cancel = true; activeTypewriter = null; }
+  document.getElementById('page-reveal').classList.remove('active');
+  document.getElementById('page-error').classList.remove('active');
+  document.getElementById('page-composer').style.display = 'block';
+  applyTheme(state.theme);
+}
+
+function showError() {
+  document.getElementById('page-composer').style.display = 'none';
+  document.getElementById('page-reveal').classList.remove('active');
+  document.getElementById('page-error').classList.add('active');
+  document.body.className = 'theme-vintage';
+}
+
+function showReveal(payload) {
+  document.getElementById('page-composer').style.display = 'none';
+  document.getElementById('page-error').classList.remove('active');
+  const page = document.getElementById('page-reveal');
+  page.classList.add('active');
+
+  applyTheme(payload.t);
+  document.body.style.setProperty('--petal-color', payload.c);
+
+  const roseWrap = document.getElementById('reveal-rose-wrap');
+  roseWrap.classList.remove('shrunk');
+
+  const bouquetSize = payload.q || 5;
+  // ابدأ ببناء الباقة كبراعم خفية، ستظهر تدريجياً عند المرحلة ١
+  buildBouquet(document.getElementById('reveal-rose'), {
+    theme: payload.t, color: payload.c, shape: payload.r || 'classic', bloomed: false,
+    size: bouquetSize, baseDelayMs: 999999 // مُعطّل مؤقتاً
+  });
+
+  const messageArea = document.getElementById('message-area');
+  messageArea.innerHTML = '';
+  const imagesEl = document.getElementById('reveal-images');
+  imagesEl.innerHTML = '';
+  imagesEl.classList.remove('visible', 'count-1', 'count-2', 'count-3');
+  document.getElementById('reveal-back-link').classList.remove('visible');
+
+  // النص الكامل (الاسم لا يتغير ولا يُلمس)
+  const fullText = payload.n ? `إلى ${payload.n}،\n\n${payload.b}` : payload.b;
+  const soundId = payload.s || 'magic';
+  const layout = BOUQUET_LAYOUTS[bouquetSize] || BOUQUET_LAYOUTS[5];
+  const maxDelay = Math.max(...layout.map(p => p.delay));
+  // وقت انتهاء آخر وردة من التفتح (تقريباً): التأخير + 2.5 ثانية للتفتح
+  const bloomDoneMs = (maxDelay + 2.5) * 1000;
+
+  // المرحلة ١: تظهر الباقة تدريجياً وتتفتح
+  setTimeout(() => {
+    playSound(soundId);
+    buildBouquet(document.getElementById('reveal-rose'), {
+      theme: payload.t, color: payload.c, shape: payload.r || 'classic', bloomed: true,
+      size: bouquetSize, baseDelayMs: 0
+    });
+    revealParticleTimer = startContinuousParticles(document.getElementById('reveal-particles'));
+    document.getElementById('skip-btn').style.display = 'block';
+  }, 600);
+
+  // المرحلة ٢: تصغير الباقة + الكتابة كلمة بكلمة
+  // ننتظر أن تتفتح الوردة الأم على الأقل قبل البدء بالنص
+  const typewriterStart = 600 + 1500 + Math.min(maxDelay * 1000, 800);
+  setTimeout(() => {
+    roseWrap.classList.add('shrunk');
+    activeTypewriter = typewriterByWord(messageArea, fullText, () => {
+      // عرض الصور بعد انتهاء الكتابة
+      if (payload.i && payload.i.length > 0) {
+        renderRevealImages(payload.i);
+        setTimeout(() => imagesEl.classList.add('visible'), 100);
+      }
+      setTimeout(() => {
+        document.getElementById('reveal-back-link').classList.add('visible');
+        document.getElementById('skip-btn').style.display = 'none';
+      }, 1200);
+    });
+  }, typewriterStart);
+
+  // زر التخطي
+  document.getElementById('skip-btn').onclick = () => {
+    if (activeTypewriter) activeTypewriter.cancel = true;
+    // اعرض الباقة كاملة متفتحة فوراً
+    buildBouquet(document.getElementById('reveal-rose'), {
+      theme: payload.t, color: payload.c, shape: payload.r || 'classic', bloomed: true,
+      size: bouquetSize, baseDelayMs: 0
+    });
+    setTimeout(() => {
+      const allRoses = document.querySelectorAll('#reveal-rose .bouquet-rose');
+      allRoses.forEach(r => {
+        r.classList.add('visible');
+        const petals = r.querySelector('.rose-petals');
+        if (petals) petals.classList.add('rose-bloomed');
+      });
+    }, 50);
+    roseWrap.classList.add('shrunk');
+    messageArea.textContent = fullText;
+    if (payload.i && payload.i.length > 0) {
+      renderRevealImages(payload.i);
+      imagesEl.classList.add('visible');
+    }
+    document.getElementById('reveal-back-link').classList.add('visible');
+    document.getElementById('skip-btn').style.display = 'none';
+  };
+}
+
+function renderRevealImages(imgs) {
+  const el = document.getElementById('reveal-images');
+  el.classList.add('count-' + imgs.length);
+  el.innerHTML = imgs.map(src => `<img class="reveal-img" src="${src}" alt="">`).join('');
+}
+
+/* ============================================================
+   كاتبة كلمة بكلمة (تحلّ مشكلة تغيّر شكل الحروف العربية)
+   ============================================================ */
+function typewriterByWord(el, text, onDone) {
+  // تقسيم النص إلى كلمات + مسافات + أسطر، نحتفظ بكل الفواصل
+  const tokens = text.split(/(\s+)/).filter(t => t.length > 0);
+
+  el.textContent = '';
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  el.appendChild(cursor);
+
+  const ctrl = { cancel: false };
+  let i = 0;
+
+  function tick() {
+    if (ctrl.cancel) {
+      cursor.remove();
+      return;
+    }
+    if (i >= tokens.length) {
+      cursor.remove();
+      if (onDone) onDone();
+      return;
+    }
+    const tok = tokens[i];
+    if (tok.includes('\n')) {
+      // كل سطر جديد كـ <br>
+      tok.split('').forEach(ch => {
+        if (ch === '\n') cursor.before(document.createElement('br'));
+        else cursor.before(document.createTextNode(ch));
+      });
+    } else {
+      cursor.before(document.createTextNode(tok));
+    }
+    i++;
+    // إيقاع: المسافات سريعة، الكلمات أبطأ بقدر طفيف
+    const isWhitespace = /^\s+$/.test(tok);
+    const delay = isWhitespace ? 60 : 130 + Math.min(tok.length * 15, 100);
+    setTimeout(tick, delay);
+  }
+  tick();
+  return ctrl;
+}
+
+/* ============================================================
+   الموجّه (Router) — يعتمد على الـ hash
+   ============================================================ */
+function route() {
+  const hash = location.hash;
+  if (hash.startsWith('#m=')) {
+    const encoded = hash.slice(3);
+    const payload = decodeMessage(encoded);
+    if (!payload || !payload.b) {
+      showError();
+    } else {
+      showReveal(payload);
+    }
+  } else {
+    showComposer();
+  }
+}
+
+window.addEventListener('hashchange', route);
+
+/* ============================================================
+   البدء
+   ============================================================ */
+function init() {
+  renderThemeGrid();
+  renderShapeOptions();
+  renderSwatches();
+  renderSounds();
+  renderBouquetOptions();
+  renderImages();
+  renderTemplates();
+  renderPreviewRose();
+  bindComposer();
+  applyTheme(state.theme);
+  startContinuousParticles(document.getElementById('preview-particles'));
+  route();
+}
+
+init();
+</script>
+</body>
+</html>
